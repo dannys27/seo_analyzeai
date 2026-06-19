@@ -1,0 +1,13 @@
+# Mengabaikan Virtual Environment
+env/
+venv/
+ENV/
+
+# Mengabaikan Cache Python
+**/__pycache__/
+*.pyc
+
+# Mengabaikan file log atau lokal data jika ada
+.envs/
+.idea/
+.vscode/

@@ -1,0 +1,484 @@
+/* Konfigurasi Palet Warna & Variabel Global */
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --accent-color: #6366f1;
+  --accent-gradient: linear-gradient(90deg, #6366f1 0%, #a855f7 100%);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: block;
+}
+
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo-area {
+  display: block;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.header .highlight {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Search Section & Input */
+.search-section {
+  margin-bottom: 40px;
+}
+
+.input-group {
+  background: rgba(15, 23, 42, 0.6);
+  border: 2px solid var(--card-border);
+  border-radius: 50px;
+  padding: 8px 8px 8px 24px;
+  display: table;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.input-group:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+.input-icon {
+  display: table-cell;
+  vertical-align: middle;
+  width: 30px;
+  color: var(--accent-color);
+  font-size: 1.2rem;
+}
+
+.input-group input {
+  display: table-cell;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  padding-right: 15px;
+}
+
+.input-group input::placeholder {
+  color: #64748b;
+}
+
+.btn-submit {
+  display: table-cell;
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-submit i {
+  margin-left: 8px;
+}
+
+.btn-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+}
+
+/* Loading Spinner */
+.loading-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  margin: 0 auto 20px auto;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-container p {
+  color: var(--text-muted);
+}
+
+/* Cards Glassmorphism Style */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Dashboard Animations */
+.dashboard {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-row {
+  margin-bottom: 24px;
+}
+
+.overview-row {
+  width: 100%;
+  display: table;
+  border-spacing: 20px 0;
+  margin-left: -20px;
+  margin-right: -20px;
+}
+
+.score-card,
+.summary-card {
+  display: table-cell;
+  vertical-align: top;
+  width: 50%;
+}
+
+/* Semi-Circle Score Gauge */
+.gauge-wrapper {
+  position: relative;
+  width: 200px;
+  height: 100px;
+  margin: 0 auto 15px auto;
+  overflow: hidden;
+}
+
+.gauge-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  box-sizing: border-box;
+  border: 20px solid rgba(255, 255, 255, 0.05);
+}
+
+.gauge-fill {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 20px solid transparent;
+  border-left-color: var(--success);
+  border-bottom-color: var(--success);
+  transform: rotate(0deg);
+  transform-origin: center;
+  transition: transform 1s ease-out;
+}
+
+.gauge-cover {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #111329;
+  text-align: center;
+  padding-top: 35px;
+}
+
+.gauge-cover span {
+  font-size: 2.8rem;
+  font-weight: 800;
+}
+
+.gauge-cover .percent {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+.score-label {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--success);
+}
+
+/* Summary Grid Layout */
+.summary-item {
+  display: table;
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-item i {
+  display: table-cell;
+  vertical-align: middle;
+  width: 45px;
+  font-size: 1.4rem;
+}
+
+.summary-item div {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.summary-item h4 {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.icon-perf {
+  color: var(--accent-color);
+}
+.icon-content {
+  color: #38bdf8;
+}
+.icon-speed {
+  color: var(--warning);
+}
+
+/* Metrics Section Layout */
+.metrics-grid {
+  display: table;
+  width: 100%;
+  border-spacing: 20px 0;
+  margin-left: -20px;
+  margin-right: -20px;
+  margin-bottom: 24px;
+}
+
+.metric-box {
+  display: table-cell;
+  width: 33.333%;
+  vertical-align: top;
+}
+
+.metric-header {
+  display: block;
+  margin-bottom: 15px;
+  position: relative;
+  height: 30px;
+}
+
+.status-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.passed .status-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+.warning .status-badge {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning);
+}
+
+.metric-icon {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+.metric-box h4 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.metric-box p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Recommendations Card */
+.rec-list {
+  list-style: none;
+}
+
+.rec-list li {
+  display: table;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.rec-list li:last-child {
+  margin-bottom: 0;
+}
+
+.bullet-rec {
+  display: table-cell;
+  width: 30px;
+  vertical-align: top;
+  padding-top: 3px;
+  color: var(--accent-color);
+}
+
+.rec-list span {
+  display: table-cell;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: #f43f5e;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsive Media Queries untuk Mobile & Tablet */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .overview-row,
+  .metrics-grid {
+    display: block;
+    width: 100%;
+    border-spacing: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .score-card,
+  .summary-card,
+  .metric-box {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .input-group {
+    display: block;
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .input-icon {
+    display: none;
+  }
+
+  .input-group input {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 8px 0;
+  }
+
+  .btn-submit {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+}
